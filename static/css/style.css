@@ -25,6 +25,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
@@ -42,6 +43,7 @@ body {
 .hero-shell {
   position: relative;
   min-height: 100vh;
+  min-height: 100dvh;
   background-color: var(--teal-bg);
   overflow: hidden;
   display: flex;
@@ -240,8 +242,10 @@ body {
 
 .form-label {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 6px;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -441,6 +445,7 @@ body {
   display: block;
   width: 196px;
   height: 196px;
+  max-width: 100%;
   object-fit: contain;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
@@ -449,8 +454,14 @@ body {
 .qr-placeholder-grid {
   width: 196px;
   height: 196px;
+  max-width: 100%;
   display: grid;
   place-items: center;
+}
+
+.qr-placeholder-grid svg {
+  width: 100%;
+  height: 100%;
 }
 
 .qr-card-label {
@@ -634,7 +645,7 @@ body {
 }
 
 /* ===========================
-   RESPONSIVE MOBILE
+   RESPONSIVE TABLET & MOBILE
    =========================== */
 @media (max-width: 920px) {
   .hero-inner {
@@ -647,12 +658,26 @@ body {
     max-width: 100%;
   }
 
+  .hero-subtitle {
+    max-width: 100%;
+  }
+
   .visual-stage {
     min-height: 360px;
   }
 
+  .stage-illustration {
+    inset: -16px -18px -28px -18px;
+    width: calc(100% + 36px);
+    height: calc(100% + 44px);
+  }
+
+  .bottom-ribbon {
+    height: 96px;
+  }
+
   .steps-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   }
 }
 
@@ -667,6 +692,16 @@ body {
 
   .hero-inner {
     padding: 16px 20px 84px;
+    gap: 30px;
+  }
+
+  .hero-subtitle {
+    font-size: 16px;
+    margin-bottom: 22px;
+  }
+
+  .qr-form-card {
+    padding: 16px;
   }
 
   .input-group {
@@ -677,9 +712,35 @@ body {
     width: 100%;
   }
 
+  .chip-btn {
+    padding: 7px 12px;
+  }
+
   .corner-branch {
     width: 210px;
-    opacity: 0.75;
+    opacity: 0.72;
+  }
+
+  .bottom-ribbon {
+    height: 74px;
+  }
+
+  .visual-stage {
+    min-height: 320px;
+  }
+
+  .stage-illustration {
+    inset: -10px -8px -20px -8px;
+    width: calc(100% + 16px);
+    height: calc(100% + 30px);
+  }
+
+  .qr-result-card {
+    max-width: 100%;
+    padding: 20px 18px 18px;
+    box-shadow:
+      6px 6px 0 var(--aqua),
+      0 16px 32px rgba(7, 35, 43, 0.24);
   }
 
   .qr-preview-box img,
@@ -690,5 +751,62 @@ body {
 
   .steps-section {
     padding: 48px 20px 56px;
+  }
+
+  .steps-header {
+    margin-bottom: 28px;
+  }
+
+  .steps-header h2 {
+    font-size: 24px;
+  }
+
+  .steps-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+@media (max-width: 400px) {
+  .navbar {
+    padding: 14px 16px 8px;
+  }
+
+  .brand {
+    font-size: 18px;
+  }
+
+  .nav-pill {
+    padding: 9px 14px;
+    font-size: 11px;
+  }
+
+  .hero-inner {
+    padding: 12px 16px 74px;
+    gap: 24px;
+  }
+
+  .hero-eyebrow {
+    font-size: 10px;
+    padding: 5px 10px;
+    margin-bottom: 14px;
+  }
+
+  .qr-preview-box {
+    padding: 10px;
+  }
+
+  .qr-preview-box img,
+  .qr-placeholder-grid {
+    width: 152px;
+    height: 152px;
+  }
+
+  .card-actions {
+    flex-direction: column;
+  }
+
+  .steps-section {
+    padding: 40px 16px 48px;
   }
 }
