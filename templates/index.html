@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Studio | Bhavya Padaliya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  {% set has_qr = qr_image is defined and qr_image %}
+  {% set submitted_text = text if (text is defined and text is not none) else (request.form.get('text', '') if request is defined else '') %}
+  {% if has_qr %}
+    {% set clean_qr = qr_image | string | trim %}
+    {% if clean_qr.startswith('data:') or clean_qr.startswith('/') or clean_qr.startswith('http') or clean_qr.startswith('static/') %}
+      {% set qr_src = clean_qr %}
+    {% else %}
+      {% set qr_src = 'data:image/png;base64,' ~ clean_qr %}
+    {% endif %}
+  {% endif %}
+
+  <div class="hero-shell">
+    <!-- Dotted Flight Paths & Sky Line Art -->
+    <svg class="sky-trails" viewBox="0 0 1200 760" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M290 120 C 370 10, 520 20, 490 120 C 460 210, 320 190, 355 95" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2" stroke-dasharray="10 10" />
+      <path d="M-20 440 C 180 390, 420 510, 620 265" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2" stroke-dasharray="9 9" />
+      <path d="M580 560 C 760 520, 960 400, 1180 460" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2" />
+    </svg>
+
+    <!-- Top-Right Hand-Drawn Botanical Branch -->
+    <svg class="corner-branch" viewBox="0 0 360 290" fill="none" aria-hidden="true">
+      <path d="M360 35 C 290 48, 235 88, 175 110 C 145 122, 110 126, 78 148" stroke="#07232b" stroke-width="3" stroke-linecap="round" />
+      <path d="M245 78 C 225 46, 195 28, 155 24" stroke="#07232b" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M278 65 C 292 98, 325 116, 352 128" stroke="#07232b" stroke-width="2.5" stroke-linecap="round" />
+      <!-- Leaves -->
+      <path d="M135 28 C 115 10, 82 14, 72 34 C 96 42, 120 40, 135 28 Z" fill="#428c88" stroke="#07232b" stroke-width="2.4" />
+      <path d="M170 42 C 156 64, 174 88, 200 84 C 204 62, 190 46, 170 42 Z" fill="#428c88" stroke="#07232b" stroke-width="2.4" />
+      <path d="M84 148 C 58 140, 32 158, 34 182 C 60 184, 82 170, 84 148 Z" fill="#428c88" stroke="#07232b" stroke-width="2.4" />
+      <!-- Coral Magnolia Blossom -->
+      <g transform="translate(268, 92)">
+        <path d="M16 42 C -8 34, -10 8, 12 0 C 26 8, 30 26, 16 42 Z" fill="#f56876" stroke="#07232b" stroke-width="2.4" />
+        <path d="M22 44 C 14 20, 32 2, 52 12 C 56 32, 42 48, 22 44 Z" fill="#f78d97" stroke="#07232b" stroke-width="2.4" />
+        <path d="M14 44 C 24 58, 52 54, 58 34 C 44 26, 26 30, 14 44 Z" fill="#d94c5b" stroke="#07232b" stroke-width="2.4" />
+      </g>
+    </svg>
+
+    <!-- Bottom Flowing Aqua Ribbon -->
+    <svg class="bottom-ribbon" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 32 C 260 95, 580 120, 920 68 C 1140 34, 1300 42, 1440 72 L 1440 140 L 0 140 Z" fill="#57e7dd" stroke="#07232b" stroke-width="3" />
+      <path d="M0 54 C 280 108, 610 126, 940 82 C 1150 54, 1310 60, 1440 88 L 1440 140 L 0 140 Z" fill="#96f7ef" stroke="#07232b" stroke-width="2" />
+    </svg>
+
+    <!-- Top Navigation -->
+    <header class="navbar">
+      <a href="{{ url_for('index') }}" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <rect x="2" y="2" width="5" height="5" stroke="#07232b" stroke-width="1.8" />
+            <rect x="11" y="2" width="5" height="5" stroke="#07232b" stroke-width="1.8" />
+            <rect x="2" y="11" width="5" height="5" stroke="#07232b" stroke-width="1.8" />
+            <rect x="11" y="11" width="2" height="2" fill="#f56876" />
+            <rect x="14" y="14" width="2" height="2" fill="#07232b" />
+          </svg>
+        </span>
+        <span>QR Studio</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#generator" class="is-active">Home</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#generator" data-focus-input>Create</a></li>
+      </ul>
+
+      <a href="https://github.com/bhavyapadaliya24" class="nav-pill" target="_blank" rel="noopener noreferrer">
+        GitHub
+      </a>
+    </header>
+
+    <!-- Main Hero -->
+    <main id="generator" class="hero-inner">
+      <!-- Left: Headline + Easy Backend Form -->
+      <section class="hero-copy">
+        <div class="hero-eyebrow">
+          <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+          <span>By Bhavya Padaliya</span>
+        </div>
+
+        <h1 class="hero-title">Make QR Codes Easy</h1>
+        <p class="hero-subtitle">
+          Turn any link, message, or WiFi note into a crisp scannable code in one flow.
+          Drop your text below and download in a click.
+        </p>
+
+        <form class="qr-form-card" method="POST" action="{{ url_for('index') }}">
+          <label class="form-label" for="qr-text-input">
+            <span>Link or Text</span>
+            <span class="form-hint">URLs, WiFi, or plain text</span>
+          </label>
+
+          <div class="input-group">
+            <input
+              id="qr-text-input"
+              class="qr-input"
+              type="text"
+              name="text"
+              value="{{ submitted_text }}"
+              placeholder="https://example.com or any text..."
+              autocomplete="off"
+              required
+            >
+            <button class="cta-btn" type="submit">
+              <span>Generate</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+
+          <div class="quick-chips" aria-label="Quick input templates">
+            <span class="quick-chips-label">Try:</span>
+            <button type="button" class="chip-btn" data-fill="https://">URL</button>
+            <button type="button" class="chip-btn" data-fill="mailto:hello@example.com">Email</button>
+            <button type="button" class="chip-btn" data-fill="WIFI:T:WPA;S:MyNetwork;P:SecretPass;;">WiFi</button>
+            <button type="button" class="chip-btn" data-fill="Hello from Bhavya Padaliya!">Message</button>
+          </div>
+
+          {% if error is defined and error %}
+          <div class="form-error" role="alert">{{ error }}</div>
+          {% endif %}
+        </form>
+      </section>
+
+      <!-- Right: Illustrated Botanical Frame + QR Card -->
+      <section class="visual-stage" aria-label="QR Code Output">
+        <!-- Hand-Drawn Style Botanical & Paper Plane Backdrop -->
+        <svg class="stage-illustration" viewBox="0 0 480 480" fill="none" aria-hidden="true">
+          <!-- Paper plane -->
+          <g transform="translate(88, 22) rotate(-10)">
+            <polygon points="0,24 58,0 40,38 24,27" fill="#fffdf8" stroke="#07232b" stroke-width="2.4" stroke-linejoin="round" />
+            <polyline points="24,27 58,0 16,26" fill="none" stroke="#07232b" stroke-width="2" />
+          </g>
+
+          <!-- Floating Envelope Left -->
+          <g transform="translate(18, 252) rotate(-12)">
+            <rect x="0" y="0" width="84" height="58" rx="6" fill="#fffdf8" stroke="#07232b" stroke-width="2.5" />
+            <polyline points="2,2 42,32 82,2" fill="none" stroke="#07232b" stroke-width="2.3" />
+            <rect x="10" y="38" width="12" height="12" fill="#57e7dd" stroke="#07232b" stroke-width="1.5" />
+          </g>
+
+          <!-- Left Coral Flower Stem -->
+          <path d="M44 452 C 58 400, 52 355, 76 322" stroke="#07232b" stroke-width="2.8" stroke-linecap="round" />
+          <path d="M56 392 C 32 378, 20 356, 26 334 C 46 340, 58 362, 56 392 Z" fill="#428c88" stroke="#07232b" stroke-width="2.3" />
+          <g transform="translate(52, 294)">
+            <path d="M18 42 C 0 34, -2 10, 14 2 C 26 10, 30 28, 18 42 Z" fill="#f56876" stroke="#07232b" stroke-width="2.4" />
+            <path d="M22 44 C 16 20, 32 4, 48 14 C 50 32, 38 46, 22 44 Z" fill="#f78d97" stroke="#07232b" stroke-width="2.4" />
+          </g>
+
+          <!-- Right Coral Magnolia & Envelope -->
+          <path d="M412 454 C 406 398, 424 342, 396 290" stroke="#07232b" stroke-width="2.8" stroke-linecap="round" />
+          <path d="M410 388 C 436 376, 456 388, 458 412 C 434 416, 414 404, 410 388 Z" fill="#428c88" stroke="#07232b" stroke-width="2.3" />
+          <g transform="translate(362, 240)">
+            <path d="M24 58 C -2 48, -6 14, 18 2 C 36 12, 42 36, 24 58 Z" fill="#f56876" stroke="#07232b" stroke-width="2.5" />
+            <path d="M30 58 C 22 24, 44 4, 68 16 C 72 40, 54 60, 30 58 Z" fill="#f78d97" stroke="#07232b" stroke-width="2.5" />
+            <path d="M20 58 C 34 74, 66 68, 72 44 C 56 34, 34 40, 20 58 Z" fill="#d94c5b" stroke="#07232b" stroke-width="2.5" />
+          </g>
+
+          <!-- Floating Open Card Top Right -->
+          <g transform="translate(366, 114) rotate(14)">
+            <rect x="0" y="0" width="76" height="54" rx="6" fill="#fffdf8" stroke="#07232b" stroke-width="2.5" />
+            <line x1="12" y1="16" x2="62" y2="16" stroke="#07232b" stroke-width="2" stroke-linecap="round" />
+            <line x1="12" y1="27" x2="54" y2="27" stroke="#57e7dd" stroke-width="3" stroke-linecap="round" />
+            <line x1="12" y1="38" x2="44" y2="38" stroke="#f56876" stroke-width="3" stroke-linecap="round" />
+          </g>
+        </svg>
+
+        <div class="qr-result-card">
+          {% if has_qr %}
+            <span class="card-badge">Ready to Scan</span>
+            <div class="qr-preview-box">
+              <img id="qr-code-img" src="{{ qr_src }}" alt="Generated QR code">
+            </div>
+            <div class="qr-card-label">Encoded Content</div>
+            <p class="qr-encoded-text">{{ submitted_text if submitted_text else "Generated QR Code" }}</p>
+            <div class="card-actions">
+              <button id="download-png-btn" class="btn-download" type="button">Download PNG</button>
+              <a href="{{ url_for('index') }}" class="btn-secondary">Reset</a>
+            </div>
+          {% else %}
+            <span class="card-badge">Preview Card</span>
+            <div class="qr-preview-box">
+              <div class="qr-placeholder-grid" aria-hidden="true">
+                <svg width="164" height="164" viewBox="0 0 164 164" fill="none">
+                  <rect x="8" y="8" width="44" height="44" rx="4" stroke="#07232b" stroke-width="6" />
+                  <rect x="21" y="21" width="18" height="18" rx="2" fill="#f56876" />
+                  <rect x="112" y="8" width="44" height="44" rx="4" stroke="#07232b" stroke-width="6" />
+                  <rect x="125" y="21" width="18" height="18" rx="2" fill="#07232b" />
+                  <rect x="8" y="112" width="44" height="44" rx="4" stroke="#07232b" stroke-width="6" />
+                  <rect x="21" y="125" width="18" height="18" rx="2" fill="#007d94" />
+                  <rect x="70" y="14" width="12" height="12" fill="#07232b" />
+                  <rect x="88" y="32" width="12" height="12" fill="#57e7dd" />
+                  <rect x="68" y="68" width="28" height="28" rx="4" fill="#07232b" />
+                  <rect x="76" y="76" width="12" height="12" rx="2" fill="#fffdf8" />
+                  <rect x="16" y="74" width="14" height="14" fill="#07232b" />
+                  <rect x="40" y="74" width="12" height="12" fill="#f56876" />
+                  <rect x="112" y="74" width="14" height="14" fill="#07232b" />
+                  <rect x="136" y="74" width="16" height="16" fill="#007d94" />
+                  <rect x="70" y="114" width="14" height="14" fill="#07232b" />
+                  <rect x="94" y="114" width="14" height="14" fill="#57e7dd" />
+                  <rect x="118" y="118" width="34" height="34" rx="4" stroke="#07232b" stroke-width="5" />
+                  <rect x="130" y="130" width="10" height="10" fill="#f56876" />
+                </svg>
+              </div>
+            </div>
+            <div class="qr-card-label">Your QR Appears Here</div>
+            <p class="qr-encoded-text">Enter any link or text on the left and hit Generate to create a crisp PNG.</p>
+          {% endif %}
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Simple 3-Step Strip -->
+  <section id="how-it-works" class="steps-section">
+    <div class="steps-inner">
+      <div class="steps-header">
+        <h2>Simple From Input to Scan</h2>
+        <p>Built with a clean POST form so your Flask backend stays effortless.</p>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card">
+          <div class="step-num">1</div>
+          <h3>Type Anything</h3>
+          <p>Paste a URL, WiFi string, email address, or short note into the <code>text</code> input field.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-num">2</div>
+          <h3>One POST Request</h3>
+          <p>Submitting sends a standard <code>POST</code> request to <code>/</code> and displays your Flask <code>qr_image</code>.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-num">3</div>
+          <h3>Download Instantly</h3>
+          <p>Save your generated QR code directly as a crisp, high contrast PNG ready for print or sharing.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <span>Built by <strong>Bhavya Padaliya</strong></span>
+    <span class="footer-sep" aria-hidden="true">&middot;</span>
+    <a href="https://github.com/bhavyapadaliya24" target="_blank" rel="noopener noreferrer">
+      github.com/bhavyapadaliya24
+    </a>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
