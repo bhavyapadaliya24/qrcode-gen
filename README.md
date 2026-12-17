@@ -24,7 +24,7 @@ Built with Python, Flask, and a custom botanical illustration interface by **[Bh
 | **Crisp PNG Download** | Client side canvas exporter adds a clean white quiet zone around the QR code (`qrcode.png`) so phones scan reliably |
 | **Input Validation** | Rejects empty or whitespace only submissions cleanly and displays an inline alert banner |
 | **Responsive UI** | Adapts smoothly across desktop, tablet, and compact mobile screens (`<= 400px`) |
-| **Serverless Ready** | Preconfigured with `requirements.txt` and `vercel.json` for zero config deployment on Vercel |
+| **Serverless Ready** | Preconfigured with `requirements.txt` and root `app.py` for zero config Flask deployment on Vercel |
 
 ---
 
@@ -64,7 +64,6 @@ Click any quick fill chip in the interface or type your own payload directly:
 qrcode-gen/
 ├── app.py                 # Flask entry point and base64 QR generator
 ├── requirements.txt       # Python dependencies (Flask + qrcode[pil])
-├── vercel.json            # Vercel rewrite routing all requests to app.py
 ├── static/
 │   ├── css/
 │   │   └── style.css      # Teal & coral editorial UI + responsive breakpoints
@@ -127,7 +126,7 @@ Visit `http://127.0.0.1:5000` in your browser.
 4. Click **Deploy**!
 
 > [!NOTE]
-> `vercel.json` routes incoming traffic directly to `app.py`, and because QR generation runs completely in memory without writing files to `static/`, it works cleanly on Vercel's read only serverless filesystem.
+> Vercel detects Flask automatically from `app.py` and `requirements.txt` with zero configuration, and because QR generation runs completely in memory without writing files to `static/`, it works cleanly on Vercel's read only serverless filesystem.
 
 ---
 
